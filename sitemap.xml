@@ -1,15 +1,123 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://ouassimboulacheb.github.io/</loc>
-    <lastmod>2026-11-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ouassimboulacheb.github.io/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ouassimboulacheb.github.io/en/"/>
+  </url>
+  <url>
+    <loc>https://ouassimboulacheb.github.io/en/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ouassimboulacheb.github.io/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ouassimboulacheb.github.io/en/"/>
   </url>
   <url>
     <loc>https://ouassimboulacheb.github.io/projets.html</loc>
-    <lastmod>2026-11-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ouassimboulacheb.github.io/projets.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ouassimboulacheb.github.io/en/projects.html"/>
+  </url>
+  <url>
+    <loc>https://ouassimboulacheb.github.io/en/projects.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ouassimboulacheb.github.io/projets.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ouassimboulacheb.github.io/en/projects.html"/>
+  </url>
+  <url>
+    <loc>https://ouassimboulacheb.github.io/competences.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ouassimboulacheb.github.io/competences.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ouassimboulacheb.github.io/en/skills.html"/>
+  </url>
+  <url>
+    <loc>https://ouassimboulacheb.github.io/en/skills.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ouassimboulacheb.github.io/competences.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ouassimboulacheb.github.io/en/skills.html"/>
+  </url>
+  <url>
+    <loc>https://ouassimboulacheb.github.io/a-propos.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ouassimboulacheb.github.io/a-propos.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ouassimboulacheb.github.io/en/about.html"/>
+  </url>
+  <url>
+    <loc>https://ouassimboulacheb.github.io/en/about.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ouassimboulacheb.github.io/a-propos.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ouassimboulacheb.github.io/en/about.html"/>
   </url>
   <url>
     <loc>https://ouassimboulacheb.github.io/contact.html</loc>
-    <lastmod>2026-11-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ouassimboulacheb.github.io/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ouassimboulacheb.github.io/en/contact.html"/>
+  </url>
+  <url>
+    <loc>https://ouassimboulacheb.github.io/en/contact.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ouassimboulacheb.github.io/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ouassimboulacheb.github.io/en/contact.html"/>
+  </url>
+  <url>
+    <loc>https://ouassimboulacheb.github.io/mentions-legales.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ouassimboulacheb.github.io/mentions-legales.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ouassimboulacheb.github.io/en/legal-notice.html"/>
+  </url>
+  <url>
+    <loc>https://ouassimboulacheb.github.io/en/legal-notice.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ouassimboulacheb.github.io/mentions-legales.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ouassimboulacheb.github.io/en/legal-notice.html"/>
+  </url>
+  <url>
+    <loc>https://ouassimboulacheb.github.io/projet.html?id=sae203-films-super-heros</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ouassimboulacheb.github.io/projet.html?id=sae203-films-super-heros"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ouassimboulacheb.github.io/en/project.html?id=sae203-films-super-heros"/>
+  </url>
+  <url>
+    <loc>https://ouassimboulacheb.github.io/en/project.html?id=sae203-films-super-heros</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ouassimboulacheb.github.io/projet.html?id=sae203-films-super-heros"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ouassimboulacheb.github.io/en/project.html?id=sae203-films-super-heros"/>
+  </url>
+  <url>
+    <loc>https://ouassimboulacheb.github.io/projet.html?id=sae204-dali</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ouassimboulacheb.github.io/projet.html?id=sae204-dali"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ouassimboulacheb.github.io/en/project.html?id=sae204-dali"/>
+  </url>
+  <url>
+    <loc>https://ouassimboulacheb.github.io/en/project.html?id=sae204-dali</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ouassimboulacheb.github.io/projet.html?id=sae204-dali"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ouassimboulacheb.github.io/en/project.html?id=sae204-dali"/>
+  </url>
+  <url>
+    <loc>https://ouassimboulacheb.github.io/projet.html?id=cartes-json-fetch</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ouassimboulacheb.github.io/projet.html?id=cartes-json-fetch"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ouassimboulacheb.github.io/en/project.html?id=cartes-json-fetch"/>
+  </url>
+  <url>
+    <loc>https://ouassimboulacheb.github.io/en/project.html?id=cartes-json-fetch</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ouassimboulacheb.github.io/projet.html?id=cartes-json-fetch"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ouassimboulacheb.github.io/en/project.html?id=cartes-json-fetch"/>
+  </url>
+  <url>
+    <loc>https://ouassimboulacheb.github.io/projet.html?id=forgejo-auto-heberge</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ouassimboulacheb.github.io/projet.html?id=forgejo-auto-heberge"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ouassimboulacheb.github.io/en/project.html?id=forgejo-auto-heberge"/>
+  </url>
+  <url>
+    <loc>https://ouassimboulacheb.github.io/en/project.html?id=forgejo-auto-heberge</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ouassimboulacheb.github.io/projet.html?id=forgejo-auto-heberge"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ouassimboulacheb.github.io/en/project.html?id=forgejo-auto-heberge"/>
+  </url>
+  <url>
+    <loc>https://ouassimboulacheb.github.io/projet.html?id=lumi-strategie-com</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ouassimboulacheb.github.io/projet.html?id=lumi-strategie-com"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ouassimboulacheb.github.io/en/project.html?id=lumi-strategie-com"/>
+  </url>
+  <url>
+    <loc>https://ouassimboulacheb.github.io/en/project.html?id=lumi-strategie-com</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ouassimboulacheb.github.io/projet.html?id=lumi-strategie-com"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ouassimboulacheb.github.io/en/project.html?id=lumi-strategie-com"/>
+  </url>
+  <url>
+    <loc>https://ouassimboulacheb.github.io/projet.html?id=formulaire-newsletter-php</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ouassimboulacheb.github.io/projet.html?id=formulaire-newsletter-php"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ouassimboulacheb.github.io/en/project.html?id=formulaire-newsletter-php"/>
+  </url>
+  <url>
+    <loc>https://ouassimboulacheb.github.io/en/project.html?id=formulaire-newsletter-php</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ouassimboulacheb.github.io/projet.html?id=formulaire-newsletter-php"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ouassimboulacheb.github.io/en/project.html?id=formulaire-newsletter-php"/>
   </url>
 </urlset>

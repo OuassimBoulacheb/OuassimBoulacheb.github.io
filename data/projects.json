@@ -1,0 +1,376 @@
+{
+  "categories": {
+    "site": {
+      "fr": "Sites complets",
+      "en": "Full websites"
+    },
+    "exercice": {
+      "fr": "Exercices",
+      "en": "Exercises"
+    },
+    "php": {
+      "fr": "PHP",
+      "en": "PHP"
+    },
+    "javascript": {
+      "fr": "JavaScript",
+      "en": "JavaScript"
+    },
+    "base-de-donnees": {
+      "fr": "Base de données",
+      "en": "Database"
+    },
+    "communication": {
+      "fr": "Communication",
+      "en": "Communication"
+    },
+    "serveur": {
+      "fr": "Serveur / DevOps",
+      "en": "Server / DevOps"
+    }
+  },
+  "projets": [
+    {
+      "id": "sae203-films-super-heros",
+      "ordre": 1,
+      "annee": 2026,
+      "categories": [
+        "site",
+        "php",
+        "base-de-donnees"
+      ],
+      "outils": [
+        "PHP",
+        "MySQL (PDO)",
+        "HTML",
+        "CSS"
+      ],
+      "equipe": 1,
+      "liens": {
+        "site": "https://sae203.mmi25f15.mmi-troyes.fr/index.php",
+        "code": "https://github.com/OuassimBoulacheb/sae203-films-super-heros"
+      },
+      "couverture": "/assets/projets/sae203-films-super-heros/couverture.webp",
+      "images": [
+        "/assets/projets/sae203-films-super-heros/01.webp",
+        "/assets/projets/sae203-films-super-heros/02.webp"
+      ],
+      "fr": {
+        "titre": "Films de super-héros",
+        "type": "SAE203 · Site dynamique PHP / MySQL",
+        "cadre": "Projet de cours",
+        "role": "Tout : conception, PHP, base de données, design",
+        "resume": "Un site dynamique relié à une base de données : catalogue, recherche et espace d'administration pour gérer les films.",
+        "demande": "Créer un site dynamique avec une base de données, sur un thème au choix : les films de super-héros.",
+        "realisation": "J'ai tout fait seul, de bout en bout : la conception, la base de données MySQL, les pages en PHP avec PDO et le design.",
+        "resultat": "Le site est en ligne et fonctionnel : un catalogue, une recherche, et un espace d'administration protégé par mot de passe pour ajouter, modifier et supprimer des films.",
+        "apprentissage": "J'ai appris à relier une base MySQL à des pages PHP et à construire un espace d'administration complet : ajouter, modifier et supprimer des données.",
+        "note": "Sur les captures du catalogue et de la recherche, les affiches sont remplacées par des vignettes neutres.",
+        "alt": {
+          "couverture": "Page d'accueil du site Films de super-héros : bannière façon bande dessinée, texte sur l'histoire des super-héros au cinéma et cinq films les mieux notés avec leurs affiches",
+          "images": [
+            "Catalogue des films en grille, avec titre, année, studio, durée et note",
+            "Page de recherche d'un film par son titre"
+          ]
+        }
+      },
+      "en": {
+        "titre": "Superhero Movies",
+        "type": "SAE203 · Dynamic PHP / MySQL website",
+        "cadre": "School project",
+        "role": "Everything: design, PHP, database, UI",
+        "resume": "A dynamic website backed by a database: catalogue, search and an admin area to manage the movies.",
+        "demande": "Build a dynamic website with a database, on a topic of my choice: superhero movies.",
+        "realisation": "I did everything on my own, from start to finish: the concept, the MySQL database, the PHP pages using PDO, and the design.",
+        "resultat": "The site is live and working: a catalogue, a search page, and a password-protected admin area to add, edit and delete movies.",
+        "apprentissage": "I learned how to connect a MySQL database to PHP pages and build a complete admin area: adding, editing and deleting data.",
+        "note": "In the catalogue and search screenshots, the posters are replaced by neutral placeholders.",
+        "alt": {
+          "couverture": "Home page of the Superhero Movies website: comic-style banner, text about superheroes in cinema and the five top-rated movies with their posters",
+          "images": [
+            "Movie catalogue as a grid, with title, year, studio, length and rating",
+            "Search page to find a movie by its title"
+          ]
+        }
+      }
+    },
+    {
+      "id": "sae204-dali",
+      "ordre": 2,
+      "annee": 2026,
+      "categories": [
+        "site",
+        "javascript"
+      ],
+      "outils": [
+        "HTML",
+        "CSS",
+        "JavaScript"
+      ],
+      "equipe": 3,
+      "liens": {
+        "site": "https://mmi25f15.mmi-troyes.fr/Sae204/"
+      },
+      "couverture": "/assets/projets/sae204-dali/couverture.webp",
+      "images": [],
+      "fr": {
+        "titre": "Salvador Dalí",
+        "type": "SAE204 · Site multi-pages en équipe",
+        "cadre": "Projet de cours, en équipe de 3",
+        "role": "J'ai participé à toutes les parties du projet",
+        "resume": "Un site sur Salvador Dalí, présenté comme un jeune peintre qui débute. Réalisé à trois.",
+        "demande": "Créer un site autour d'un artiste, avec un angle original, et le mettre en ligne.",
+        "realisation": "Un travail à trois, où j'ai aidé sur toutes les parties. Le concept retenu : présenter Dalí comme un jeune peintre qui débute.",
+        "resultat": "Un site en ligne à l'ambiance sombre et dorée, avec une grande typographie et une galerie de toiles.",
+        "apprentissage": "J'ai appris à travailler à plusieurs sur un même site : se répartir le travail, garder un style commun et tout assembler avant la mise en ligne.",
+        "note": "",
+        "alt": {
+          "couverture": "Page d'accueil du site Salvador Dalí : grand titre en crème et or sur fond sombre",
+          "images": []
+        }
+      },
+      "en": {
+        "titre": "Salvador Dalí",
+        "type": "SAE204 · Multi-page website, team project",
+        "cadre": "School project, team of 3",
+        "role": "I contributed to every part of the project",
+        "resume": "A website about Salvador Dalí, introduced as a young painter just starting out. Built by a team of three.",
+        "demande": "Build a website about an artist, with an original angle, and put it online.",
+        "realisation": "A team of three, where I helped on every part. Our concept: introduce Dalí as a young painter just starting out.",
+        "resultat": "A live website with a dark and gold mood, large typography and a gallery of paintings.",
+        "apprentissage": "I learned how to work with others on the same website: splitting the work, keeping a consistent style and putting everything together before going live.",
+        "note": "",
+        "alt": {
+          "couverture": "Home page of the Salvador Dalí website: large cream and gold title on a dark background",
+          "images": []
+        }
+      }
+    },
+    {
+      "id": "forgejo-auto-heberge",
+      "ordre": 3,
+      "annee": 2026,
+      "categories": [
+        "serveur"
+      ],
+      "outils": [
+        "Linux (Debian)",
+        "Docker Compose",
+        "Apache",
+        "Certbot / Let's Encrypt",
+        "Forgejo"
+      ],
+      "equipe": 1,
+      "liens": {},
+      "couverture": "/assets/projets/forgejo-auto-heberge/couverture.webp",
+      "images": [],
+      "fr": {
+        "titre": "Forgejo auto-hébergé",
+        "type": "WR314D · Déploiement sur VPS",
+        "cadre": "Projet de cours",
+        "role": "Tout : choix de l'outil, installation, configuration du serveur",
+        "resume": "Ma propre plateforme Git (une alternative à GitHub) installée sur mon VPS, avec Docker et en HTTPS.",
+        "demande": "Auto-héberger une plateforme open source sur notre VPS, la sécuriser, puis la présenter en démo de 2 minutes.",
+        "realisation": "J'ai choisi Forgejo, un outil pensé pour les développeurs et assez léger pour un VPS à 1 Go de RAM. Je l'ai lancé avec Docker Compose (base SQLite), accessible seulement en local sur le serveur, puis j'ai mis Apache devant en reverse proxy.",
+        "resultat": "Forgejo tourne sur mon VPS et répond en HTTPS grâce à un certificat Let's Encrypt.",
+        "apprentissage": "J'ai compris comment un service web arrive jusqu'au navigateur : le conteneur, le port, le reverse proxy, puis le certificat HTTPS. Et qu'il faut choisir ses outils selon les ressources du serveur.",
+        "note": "Le visuel est un schéma de l'installation, pas une capture du site.",
+        "alt": {
+          "couverture": "Commandes Docker Compose et Certbot, et schéma : navigateur, HTTPS, Apache en reverse proxy, conteneur Forgejo",
+          "images": []
+        }
+      },
+      "en": {
+        "titre": "Self-hosted Forgejo",
+        "type": "WR314D · VPS deployment",
+        "cadre": "School project",
+        "role": "Everything: choosing the tool, installing it, setting up the server",
+        "resume": "My own Git platform (an alternative to GitHub) running on my VPS, with Docker and HTTPS.",
+        "demande": "Self-host an open-source platform on our VPS, secure it, then present it in a 2-minute demo.",
+        "realisation": "I picked Forgejo, a developer tool light enough for a VPS with 1 GB of RAM. I ran it with Docker Compose (SQLite database), reachable only locally on the server, then put Apache in front of it as a reverse proxy.",
+        "resultat": "Forgejo runs on my VPS and is served over HTTPS with a Let's Encrypt certificate.",
+        "apprentissage": "I understood how a web service reaches the browser: the container, the port, the reverse proxy, then the HTTPS certificate. And that tools must be chosen according to the server's resources.",
+        "note": "The visual is a diagram of the setup, not a screenshot of the site.",
+        "alt": {
+          "couverture": "Docker Compose and Certbot commands, and a diagram: browser, HTTPS, Apache reverse proxy, Forgejo container",
+          "images": []
+        }
+      }
+    },
+    {
+      "id": "cartes-json-fetch",
+      "ordre": 4,
+      "annee": 2026,
+      "categories": [
+        "exercice",
+        "javascript"
+      ],
+      "outils": [
+        "JavaScript",
+        "JSON",
+        "fetch",
+        "HTML",
+        "CSS"
+      ],
+      "equipe": 1,
+      "liens": {
+        "site": "https://ouassimboulacheb.github.io/exercices/sequence1/exo4/exo04.html"
+      },
+      "couverture": "/assets/projets/cartes-json-fetch/couverture.webp",
+      "images": [
+        "/assets/projets/cartes-json-fetch/01.webp"
+      ],
+      "fr": {
+        "titre": "Toy Story, cartes de personnages",
+        "type": "Exercice JavaScript · JSON et fetch",
+        "cadre": "Exercice de cours",
+        "role": "Tout",
+        "resume": "Des fiches de personnages générées en JavaScript à partir d'un fichier JSON.",
+        "demande": "Afficher des fiches de personnages à partir d'un fichier JSON, avec fetch.",
+        "realisation": "J'ai tout fait seul : le script lit le fichier JSON avec fetch, construit une carte par personnage et l'insère dans la page.",
+        "resultat": "Les cartes (image, nom, description) s'affichent à partir du fichier JSON. Au survol, une carte s'agrandit et dévoile les statistiques du personnage.",
+        "apprentissage": "J'ai appris à séparer les données de l'affichage : on modifie le fichier JSON, et les cartes se mettent à jour sans toucher au HTML.",
+        "note": "",
+        "alt": {
+          "couverture": "Six cartes de personnages Toy Story sur fond de parquet : image, nom sur bandeau orange ou vert, et description",
+          "images": [
+            "Capture de l'exercice avec le logo Toy Story et les cartes générées depuis le fichier JSON"
+          ]
+        }
+      },
+      "en": {
+        "titre": "Toy Story character cards",
+        "type": "JavaScript exercise · JSON and fetch",
+        "cadre": "School exercise",
+        "role": "Everything",
+        "resume": "Character cards generated in JavaScript from a JSON file.",
+        "demande": "Display character cards from a JSON file, using fetch.",
+        "realisation": "I did it all on my own: the script reads the JSON file with fetch, builds one card per character and inserts it into the page.",
+        "resultat": "The cards (picture, name, description) are displayed from the JSON file. On hover, a card lifts and reveals the character's stats.",
+        "apprentissage": "I learned to keep data separate from display: you edit the JSON file and the cards update without touching the HTML.",
+        "note": "",
+        "alt": {
+          "couverture": "Six Toy Story character cards on a wooden floor background: picture, name on an orange or green band, and description",
+          "images": [
+            "Screenshot of the exercise with the Toy Story logo and the cards generated from the JSON file"
+          ]
+        }
+      }
+    },
+    {
+      "id": "lumi-strategie-com",
+      "ordre": 5,
+      "annee": 2025,
+      "categories": [
+        "communication"
+      ],
+      "outils": [
+        "Canva",
+        "Photoshop",
+        "Personas",
+        "Benchmark"
+      ],
+      "equipe": 4,
+      "liens": {
+        "pdf": "/fichier/lumi-sae102-dossier.pdf"
+      },
+      "couverture": "/assets/projets/lumi-strategie-com/couverture.webp",
+      "images": [],
+      "fr": {
+        "titre": "Lumi, stratégie de communication",
+        "type": "SAE102 · Stratégie de communication",
+        "cadre": "Projet de cours",
+        "role": "Travail de groupe sur toutes les étapes",
+        "resume": "Une marque fictive de thé glacé pour les 18-35 ans, lancée en France, au Japon et aux États-Unis.",
+        "demande": "Concevoir une recommandation de communication numérique pour une marque fictive, sur plusieurs pays.",
+        "realisation": "En groupe, on a créé la marque Lumi : la charte graphique (couleurs, police, pictogrammes), un persona par pays, un benchmark de thés glacés moins connus et la stratégie de communication.",
+        "resultat": "Trois productions : un post Instagram, une affiche imprimée et une action de terrain (une roue de la chance à l'entrée d'un stade).",
+        "apprentissage": "J'ai appris qu'on ne parle pas pareil à une cible en France, au Japon ou aux États-Unis, et qu'une identité visuelle doit rester cohérente sur tous les supports.",
+        "note": "Le dossier complet est en anglais.",
+        "alt": {
+          "couverture": "Charte graphique de Lumi : logo manuscrit blanc sur fond vert, nuancier de quatre couleurs, police et pictogrammes",
+          "images": []
+        }
+      },
+      "en": {
+        "titre": "Lumi, communication strategy",
+        "type": "SAE102 · Communication strategy",
+        "cadre": "School project",
+        "role": "Group work on every step",
+        "resume": "A fictional iced tea brand for 18-35 year olds, launched in France, Japan and the United States.",
+        "demande": "Design a digital communication plan for a fictional brand, across several countries.",
+        "realisation": "As a group, we created the Lumi brand: the visual identity (colours, typeface, pictograms), one persona per country, a benchmark of lesser-known iced teas and the communication strategy.",
+        "resultat": "Three deliverables: an Instagram post, a printed poster and an on-site activation (a wheel of fortune at a stadium entrance).",
+        "apprentissage": "I learned that you don't talk to people in France, Japan or the US the same way, and that a visual identity has to stay consistent across every medium.",
+        "note": "",
+        "alt": {
+          "couverture": "Lumi visual identity: white handwritten logo on a green background, four-colour palette, typeface and pictograms",
+          "images": []
+        }
+      }
+    },
+    {
+      "id": "formulaire-newsletter-php",
+      "ordre": 6,
+      "annee": 2026,
+      "categories": [
+        "exercice",
+        "php",
+        "javascript"
+      ],
+      "outils": [
+        "PHP",
+        "JavaScript",
+        "HTML",
+        "CSS"
+      ],
+      "equipe": 1,
+      "liens": {
+        "code": "https://github.com/OuassimBoulacheb/formulaire-inscription-php"
+      },
+      "couverture": "/assets/projets/formulaire-newsletter-php/couverture.webp",
+      "images": [
+        "/assets/projets/formulaire-newsletter-php/01.webp",
+        "/assets/projets/formulaire-newsletter-php/02.webp"
+      ],
+      "fr": {
+        "titre": "Formulaire de newsletter",
+        "type": "Exercice PHP et JavaScript",
+        "cadre": "Exercice de cours",
+        "role": "Tout",
+        "resume": "Un formulaire d'inscription vérifié côté serveur en PHP, avec un message clair sous chaque champ.",
+        "demande": "Valider un formulaire d'inscription côté serveur avec PHP : un prénom de 3 à 15 lettres et un email valide.",
+        "realisation": "J'ai tout fait seul : le formulaire en HTML et CSS, la vérification en PHP, et le JavaScript qui envoie les données et affiche la réponse sans recharger la page.",
+        "resultat": "Les erreurs s'affichent sous chaque champ, et un message de réussite apparaît quand les données sont valides.",
+        "apprentissage": "J'ai appris qu'on ne peut pas faire confiance à ce qui arrive du navigateur : la vérification qui compte, c'est celle du serveur.",
+        "note": "La version en ligne est sur mon site de cours, protégée par mot de passe : voici des captures.",
+        "alt": {
+          "couverture": "Le formulaire de newsletter, côte à côte en cas d'erreur et en cas de réussite",
+          "images": [
+            "Formulaire avec deux erreurs : prénom trop court et adresse email incorrecte",
+            "Formulaire validé avec le message « Merci test, vos données sont valides ! »"
+          ]
+        }
+      },
+      "en": {
+        "titre": "Newsletter sign-up form",
+        "type": "PHP and JavaScript exercise",
+        "cadre": "School exercise",
+        "role": "Everything",
+        "resume": "A sign-up form validated on the server with PHP, with a clear message under each field.",
+        "demande": "Validate a sign-up form on the server with PHP: a first name of 3 to 15 letters and a valid email address.",
+        "realisation": "I did it all on my own: the form in HTML and CSS, the validation in PHP, and the JavaScript that sends the data and shows the answer without reloading the page.",
+        "resultat": "Errors appear under each field, and a success message is shown when the data is valid.",
+        "apprentissage": "I learned that you can't trust what comes from the browser: the check that matters is the one on the server.",
+        "note": "The live version is on my school server, behind a password: here are screenshots.",
+        "alt": {
+          "couverture": "The newsletter form, side by side with errors and with success",
+          "images": [
+            "Form showing two errors: first name too short and invalid email address",
+            "Validated form with the message “Thank you test, your data is valid!” (in French)"
+          ]
+        }
+      }
+    }
+  ]
+}

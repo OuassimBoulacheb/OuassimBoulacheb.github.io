@@ -1,83 +1,179 @@
-<!DOCTYPE html>
-<html lang="fr">
+<!doctype html>
+<html lang="fr" data-theme="dark">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ouassim Boulacheb — Portfolio MMI · Développeur web & Designer UI</title>
-<meta name="description" content="Portfolio d'Ouassim Boulacheb, étudiant en BUT MMI à l'IUT de Troyes. Développeur web, designer UI et communicant numérique.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=Instrument+Sans:wght@400;500&display=swap" rel="stylesheet">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
-<meta property="og:type" content="website">
-<meta property="og:title" content="Ouassim Boulacheb — Portfolio MMI">
-<meta property="og:description" content="Étudiant en 2ème année de BUT MMI à l'IUT de Troyes. Développeur web, designer UI et communicant numérique, à la recherche d'un stage.">
-<meta property="og:url" content="https://ouassimboulacheb.github.io/">
-<meta property="og:image" content="https://ouassimboulacheb.github.io/og-image.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="css/style.css">
-<!-- JSON-LD de la FAQ : à remettre en même temps que la section FAQ
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Qui est Ouassim Boulacheb ?", "acceptedAnswer": {"@type": "Answer", "text": "Ouassim Boulacheb est un étudiant en 2ème année de BUT MMI à l'IUT de Troyes, spécialisé en développement web et design UI. Il maîtrise HTML, CSS, PHP et les outils Adobe (Illustrator, Photoshop)."}}, {"@type": "Question", "name": "Quelles technologies Ouassim utilise-t-il ?", "acceptedAnswer": {"@type": "Answer", "text": "HTML, CSS, PHP et bases de données côté développement. Adobe Illustrator, Photoshop et Figma côté design. Git pour la gestion de versions."}}, {"@type": "Question", "name": "Ouassim est-il disponible pour un stage ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui, Ouassim recherche un stage dans le développement web ou le design numérique, à Troyes et ses environs."}}, {"@type": "Question", "name": "Où est basé Ouassim et comment le contacter ?", "acceptedAnswer": {"@type": "Answer", "text": "Basé à Troyes, France. Joignable par e-mail à boulachebouassim@gmail.com ou via LinkedIn et GitHub."}}]}</script>
--->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ouassim Boulacheb · Développeur web</title>
+  <meta name="description" content="Portfolio d'Ouassim Boulacheb, étudiant en BUT MMI à Troyes : sites web construits de A à Z. Disponible pour un stage dès mars 2027.">
+  <link rel="canonical" href="https://ouassimboulacheb.github.io/">
+  <link rel="alternate" hreflang="fr" href="https://ouassimboulacheb.github.io/">
+  <link rel="alternate" hreflang="en" href="https://ouassimboulacheb.github.io/en/">
+  <link rel="alternate" hreflang="x-default" href="https://ouassimboulacheb.github.io/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Ouassim Boulacheb">
+  <meta property="og:title" content="Ouassim Boulacheb · Développeur web">
+  <meta property="og:description" content="Portfolio d'Ouassim Boulacheb, étudiant en BUT MMI à Troyes : sites web construits de A à Z. Disponible pour un stage dès mars 2027.">
+  <meta property="og:url" content="https://ouassimboulacheb.github.io/">
+  <meta property="og:image" content="https://ouassimboulacheb.github.io/assets/img/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="fr_FR">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/assets/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Z/KgQoPCKyU0XvZG8LkMgBzOAAyUxqqRqwe8y1PE3Cs='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://api.web3forms.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <script>(function(){var h=document.documentElement,t;try{t=localStorage.getItem('theme')}catch(e){}h.dataset.theme=t==='light'?'light':'dark';if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;try{if(sessionStorage.getItem('pt')){sessionStorage.removeItem('pt');h.classList.add('pt-in')}else if(!sessionStorage.getItem('vu')){h.classList.add('pl')}sessionStorage.setItem('vu','1')}catch(e){}})();</script>
+  <link rel="stylesheet" href="/css/style.css">
 </head>
 <body>
-<div id="progress"></div>
-<header><div class="wrap">
-  <a class="logo" href="index.html">Ouassim Boulacheb</a>
-  <nav aria-label="Navigation principale">
-    <a href="#apropos">À propos</a>
-    <a href="#competences">Compétences</a>
-    <a href="projets.html">Projets</a>
-    <a href="contact.html">Contact</a>
-  </nav>
-</div></header>
-<main>
-<div class="hero">
-  <canvas id="dots" aria-hidden="true"></canvas>
-  <div class="wrap">
-    <div class="badges"><span class="badge"><span class="dot"></span>Disponible</span><span class="badge">BUT MMI · IUT de Troyes · 2026</span></div>
-    <h1 data-split="Ouassim|Boulacheb">Ouassim Boulacheb</h1>
-    <p class="lead">Étudiant en 2ème année de BUT MMI à Troyes. Je conçois des interfaces, construis des sites web et explore la <strong>communication numérique</strong>.</p>
-    <div class="actions"><a class="btn primary" href="projets.html">Voir mes projets</a><a class="btn" href="contact.html">Me contacter</a><!-- Bouton CV masqué : remets-le quand cv.pdf est à la racine du repo
-    <a class="btn" href="cv.pdf">Télécharger mon CV</a>
-    --></div>
-  </div>
-</div>
-<div class="marquee" aria-hidden="true"><div class="track"><span>Illustrator</span><span>Photoshop</span><span>Figma</span><span>HTML/CSS</span><span>JavaScript</span><span>PHP</span><span>Git</span><span>Illustrator</span><span>Photoshop</span><span>Figma</span><span>HTML/CSS</span><span>JavaScript</span><span>PHP</span><span>Git</span><span>Illustrator</span><span>Photoshop</span><span>Figma</span><span>HTML/CSS</span><span>JavaScript</span><span>PHP</span><span>Git</span><span>Illustrator</span><span>Photoshop</span><span>Figma</span><span>HTML/CSS</span><span>JavaScript</span><span>PHP</span><span>Git</span></div></div>
+  <canvas class="fond" aria-hidden="true"></canvas>
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
+  <header class="site-header">
+    <div class="container">
+      <a class="logo" href="/" aria-label="Ouassim Boulacheb, accueil">
+        <span class="logo-mark" aria-hidden="true">OB</span><span class="logo-name">Ouassim Boulacheb</span>
+      </a>
+      <nav class="site-nav" id="site-nav" aria-label="Navigation principale">
+        <ul class="nav-list">
+        <li><a href="/" aria-current="page">Accueil</a></li>
+        <li><a href="/projets.html">Projets</a></li>
+        <li><a href="/competences.html">Compétences</a></li>
+        <li><a href="/a-propos.html">À propos</a></li>
+        <li><a href="/contact.html">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="header-tools">
+        <button class="icon-btn palette-btn" type="button" data-palette aria-label="Recherche rapide (Ctrl+K)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><kbd>Ctrl K</kbd></button>
+        <a class="lang-switch" href="/en/" hreflang="en" lang="en" aria-label="English version">EN</a>
+        <button class="icon-btn theme-toggle" type="button" aria-pressed="false" aria-label="Mode clair"><svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+        <button class="icon-btn menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      </div>
+    </div>
+  </header>
+  <main id="contenu" tabindex="-1">
+    <section class="hero" aria-labelledby="hero-title" data-fond="1">
+      <canvas class="hero-canvas" aria-hidden="true"></canvas>
+      <div class="container hero-inner">
+        <div class="hero-badges">
+          <span class="badge"><span class="badge-dot" aria-hidden="true"></span>Disponible pour un stage dès mars 2027</span>
+          <span class="badge">BUT MMI · IUT de Troyes</span>
+        </div>
+        <h1 class="hero-title" id="hero-title"><span class="line">Ouassim</span><span class="line accent">Boulacheb</span></h1>
+        <p class="hero-role">Développeur web</p>
+        <p class="hero-text">Étudiant en 2ème année de BUT MMI à Troyes. Je conçois des interfaces, construis des sites web et explore la communication numérique.</p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="#projets">Voir mes projets<svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a class="btn" href="/contact.html">Me contacter</a>
+          <a class="btn" href="#" data-cv hidden>Télécharger mon CV<svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+        </div>
+        <p class="hero-extra">
+          <button class="text-btn" type="button" data-resume>⚡ Pressé ? Le résumé en 30 secondes</button>
+          <button class="text-btn" type="button" data-copy-email><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>Copier mon e-mail</button>
+        </p>
+      </div>
+      <div class="scroll-hint" aria-hidden="true">Défiler<span></span></div>
+    </section>
 
-<section id="apropos"><div class="wrap">
-  <h2>À propos</h2>
-  <p class="intro">Entre code et design, je cherche un stage à Troyes et dans les environs.</p>
-  <div class="bento">
-    <div class="tile t-form reveal"><h3>Formation</h3><p>BUT MMI, 2ème année, Semestre 3</p><small>IUT de Troyes · Métiers du Multimédia et de l'Internet</small></div>
-    <div class="tile t-mmi reveal"><h3>Basé à</h3><p>Troyes, France</p></div>
-    <div class="tile t-out reveal"><h3>Outils</h3><ul class="chips"><li>Illustrator</li><li>Photoshop</li><li>Figma</li><li>HTML/CSS</li><li>JavaScript</li><li>PHP</li><li>Git</li></ul></div>
-    <div class="tile t-int reveal"><h3>Intérêts</h3><ul class="chips"><li>Design graphique</li><li>Développement web</li><li>Communication numérique</li><li>Identité visuelle</li></ul></div>
-    <div class="tile reveal" style="grid-column:span 6"><h3>Compétences MMI</h3><ul class="chips"><li>Exprimer</li><li>Concevoir</li><li>Développer</li><li>Comprendre</li><li>Entreprendre</li></ul></div>
-  </div>
-</div></section>
+    <div class="marquee" aria-hidden="true"><div class="marquee-track"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>PHP</span><span>MySQL</span><span>JSON</span><span>Figma</span><span>Git</span><span>HTML</span><span>CSS</span><span>JavaScript</span><span>PHP</span><span>MySQL</span><span>JSON</span><span>Figma</span><span>Git</span><span>HTML</span><span>CSS</span><span>JavaScript</span><span>PHP</span><span>MySQL</span><span>JSON</span><span>Figma</span><span>Git</span></div></div>
 
-<section id="competences"><div class="wrap">
-  <h2>Compétences</h2>
-  <div class="filters skill-filters" role="group" aria-label="Filtrer les compétences">
-    <button type="button" data-cat="all" aria-pressed="true">Toutes</button><button type="button" data-cat="design" aria-pressed="false">Design</button><button type="button" data-cat="dev" aria-pressed="false">Dev</button><button type="button" data-cat="strat" aria-pressed="false">Stratégie</button><button type="button" data-cat="analyse" aria-pressed="false">Analyse</button>
-  </div>
-  <ul class="skills"><li class="skill" data-cat="design"><div class="sk-head"><h3>Illustrator</h3></div><small>Identité visuelle & logotype</small><div class="meter" aria-label="Niveau : En progression"><i class="on" style="--k:0"></i><i class="on" style="--k:1"></i><i class="" style="--k:2"></i><span>En progression</span></div></li><li class="skill" data-cat="design"><div class="sk-head"><h3>Photoshop</h3></div><small>Mockups & retouche</small><div class="meter" aria-label="Niveau : En progression"><i class="on" style="--k:0"></i><i class="on" style="--k:1"></i><i class="" style="--k:2"></i><span>En progression</span></div></li><li class="skill" data-cat="design"><div class="sk-head"><h3>Figma</h3></div><small>Maquettes & prototypes</small><div class="meter" aria-label="Niveau : En progression"><i class="on" style="--k:0"></i><i class="on" style="--k:1"></i><i class="" style="--k:2"></i><span>En progression</span></div></li><li class="skill" data-cat="dev"><div class="sk-head"><h3>HTML / CSS</h3></div><small>Intégration web</small><div class="meter" aria-label="Niveau : À l'aise"><i class="on" style="--k:0"></i><i class="on" style="--k:1"></i><i class="on" style="--k:2"></i><span>À l'aise</span></div></li><li class="skill" data-cat="dev"><div class="sk-head"><h3>JavaScript</h3></div><small>Interactions & dynamisme</small><div class="meter" aria-label="Niveau : À l'aise"><i class="on" style="--k:0"></i><i class="on" style="--k:1"></i><i class="on" style="--k:2"></i><span>À l'aise</span></div></li><li class="skill" data-cat="dev"><div class="sk-head"><h3>PHP</h3></div><small>Pages dynamiques & BDD</small><div class="meter" aria-label="Niveau : À l'aise"><i class="on" style="--k:0"></i><i class="on" style="--k:1"></i><i class="on" style="--k:2"></i><span>À l'aise</span></div></li><li class="skill" data-cat="strat"><div class="sk-head"><h3>Com. numérique</h3></div><small>Stratégie & réseaux sociaux</small><div class="meter" aria-label="Niveau : En progression"><i class="on" style="--k:0"></i><i class="on" style="--k:1"></i><i class="" style="--k:2"></i><span>En progression</span></div></li><li class="skill" data-cat="analyse"><div class="sk-head"><h3>Audit UX/UI</h3></div><small>Ergonomie & benchmark</small><div class="meter" aria-label="Niveau : En progression"><i class="on" style="--k:0"></i><i class="on" style="--k:1"></i><i class="" style="--k:2"></i><span>En progression</span></div></li></ul>
-</div></section>
+    <section class="section showcase" id="projets" aria-labelledby="titre-projets" data-fond="0.55">
+      <div class="showcase-index" aria-hidden="true"><span class="si-current"><span>01</span></span><span class="si-total"></span></div>
+      <div class="container showcase-intro">
+        <span class="eyebrow">Projets</span>
+        <div class="section-head">
+          <h2 class="h2" id="titre-projets">Des sites construits<br>de A à Z</h2>
+          <p class="lead">Une sélection de projets réalisés en BUT MMI : l'idée, l'interface, le code, puis la mise en ligne.</p>
+        </div>
+      </div>
+      <div class="showcase-track" id="showcase-track">
+        <div class="showcase-end">
+          <p>Envie de tout voir ?</p>
+          <a class="btn btn-primary" href="/projets.html">Tous les projets<svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </div>
+      <noscript><p class="container"><a href="/projets.html">Voir la liste des projets</a></p></noscript>
+    </section>
 
-<!-- FAQ masquée pour le moment : retire ce commentaire pour la remettre
-<section id="faq"><div class="wrap">
-  <h2>FAQ</h2>
-  <div class="faq"><details><summary>Qui est Ouassim Boulacheb ?</summary><p>Ouassim Boulacheb est un étudiant en 2ème année de BUT MMI à l'IUT de Troyes, spécialisé en développement web et design UI. Il maîtrise HTML, CSS, PHP et les outils Adobe (Illustrator, Photoshop).</p></details><details><summary>Quelles technologies Ouassim utilise-t-il ?</summary><p>HTML, CSS, PHP et bases de données côté développement. Adobe Illustrator, Photoshop et Figma côté design. Git pour la gestion de versions.</p></details><details><summary>Ouassim est-il disponible pour un stage ?</summary><p>Oui, Ouassim recherche un stage dans le développement web ou le design numérique, à Troyes et ses environs.</p></details><details><summary>Où est basé Ouassim et comment le contacter ?</summary><p>Basé à Troyes, France. Joignable par e-mail à boulachebouassim@gmail.com ou via LinkedIn et GitHub.</p></details></div>
-</div></section>
--->
-</main>
-<footer><div class="wrap"><span>Conçu &amp; développé par Ouassim Boulacheb · <span id="year"></span></span><span>BUT MMI · IUT de Troyes</span></div></footer>
-<dialog id="detail" aria-label="Détail du projet"></dialog>
-<div id="toast" role="status">Email copié</div>
-<script src="js/data.js"></script>
-<script src="js/main.js"></script>
+    <section class="section" aria-labelledby="titre-apropos" data-fond="0.35">
+      <div class="container about-grid">
+        <div>
+          <span class="eyebrow" id="titre-apropos">À propos</span>
+          <p class="big-text" data-words>Je m'appelle Ouassim, j'ai 20 ans et je suis en 2ème année de BUT MMI à Troyes. J'aime construire des sites web de A à Z : l'idée, l'interface, le code, puis la mise en ligne.</p>
+          <div class="btn-row" style="margin-top:2.5rem">
+            <a class="btn" href="/a-propos.html">En savoir plus<svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            <a class="btn" href="/competences.html">Mes compétences<svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          </div>
+        </div>
+        <div>
+          <h2 class="visually-hidden">Trois mots qui me décrivent</h2>
+          <ul class="words"><li data-reveal><span>01</span>Autonome</li><li data-reveal><span>02</span>Curieux</li><li data-reveal><span>03</span>Passionné</li></ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="titre-cta" data-fond="0.9">
+      <div class="container">
+        <div class="cta" data-reveal>
+          <h2 id="titre-cta">Un stage à partir de mars 2027 ?</h2>
+          <p class="lead">Je cherche un stage dans le web ou le design numérique, pour apprendre dans une vraie équipe.</p>
+          <div class="btn-row">
+            <a class="btn btn-primary" href="/contact.html">Me contacter<svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            <a class="btn" href="mailto:boulachebouassim@gmail.com">boulachebouassim@gmail.com</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-id"><span class="logo-mark" aria-hidden="true">OB</span><div><p class="footer-name">Ouassim Boulacheb</p><p>Développeur web · Troyes</p></div></div>
+        <nav aria-label="Pied de page">
+          <ul class="footer-links"><li><a href="/">Accueil</a></li><li><a href="/projets.html">Projets</a></li><li><a href="/competences.html">Compétences</a></li><li><a href="/a-propos.html">À propos</a></li><li><a href="/contact.html">Contact</a></li></ul>
+        </nav>
+        <ul class="footer-links">
+          <li><a href="mailto:boulachebouassim@gmail.com">E-mail</a></li>
+          <li><a href="https://www.linkedin.com/in/ouassim-b-bba0633ab/" target="_blank" rel="noopener">LinkedIn</a></li>
+          <li><a href="https://github.com/OuassimBoulacheb" target="_blank" rel="noopener">GitHub</a></li>
+        </ul>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 Ouassim Boulacheb · <a href="/mentions-legales.html">Mentions légales</a></p>
+        <p data-clock></p>
+        <button class="text-btn fond-toggle" type="button" data-fond-toggle aria-pressed="false"><span class="fond-on">Mettre le fond animé en pause</span><span class="fond-off">Relancer le fond animé</span></button>
+        <button class="egg-hint" type="button" aria-label="Un petit secret… (cliquez 7 fois)">7</button>
+      </div>
+    </div>
+  </footer>
+  <dialog class="dialog" id="palette" aria-label="Recherche rapide">
+    <div class="palette-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="text" placeholder="Où voulez-vous aller ?" aria-label="Rechercher une page, un projet ou une action" role="combobox" aria-expanded="true" aria-controls="palette-list" autocomplete="off"><kbd>Échap</kbd></div>
+    <ul class="palette-list" id="palette-list" role="listbox"></ul>
+    <p class="palette-foot"><span><kbd>↑</kbd> <kbd>↓</kbd> pour choisir</span><span><kbd>Entrée</kbd> pour ouvrir</span><span><kbd>/</kbd> ou <kbd>Ctrl K</kbd> pour revenir ici</span></p>
+  </dialog>
+  <dialog class="dialog" id="resume" aria-labelledby="resume-title">
+    <div class="resume-inner">
+      <div class="resume-head">
+        <div><h2 id="resume-title">Le résumé en 30 secondes</h2><p>Pour les recruteurs pressés</p></div>
+        <button class="icon-btn" type="button" data-close aria-label="Fermer">✕</button>
+      </div>
+      <dl class="resume-list"><div class="resume-row"><dt>Qui</dt><dd>Ouassim Boulacheb, 20 ans, BUT MMI 2e année, IUT de Troyes</dd></div><div class="resume-row"><dt>Je cherche</dt><dd>Un stage dès mars 2027, dans le web ou le design numérique</dd></div><div class="resume-row"><dt>À l'aise en</dt><dd>HTML / CSS, JavaScript, PHP</dd></div><div class="resume-row"><dt>Projet phare</dt><dd><a href="/projet.html?id=sae203-films-super-heros">Films de super-héros</a> : site PHP / MySQL fait seul, en ligne</dd></div><div class="resume-row"><dt>En 3 mots</dt><dd>Autonome, curieux, passionné</dd></div><div class="resume-row"><dt>Contact</dt><dd><a href="mailto:boulachebouassim@gmail.com">boulachebouassim@gmail.com</a></dd></div></dl>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="/contact.html">Me contacter<svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <button class="btn" type="button" data-copy-email><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>Copier l'e-mail</button>
+        <a class="btn" href="#" data-cv hidden>Télécharger mon CV<svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+      </div>
+    </div>
+  </dialog>
+  <script src="/js/vendor/gsap.min.js" defer></script>
+  <script src="/js/vendor/ScrollTrigger.min.js" defer></script>
+  <script src="/js/vendor/lenis.min.js" defer></script>
+  <script src="/js/projets.js" defer></script>
+  <script src="/js/fond.js" defer></script>
+  <script src="/js/effets.js" defer></script>
+  <script src="/js/main.js" defer></script>
+  <script src="/js/easter-egg.js" defer></script>
 </body>
 </html>
