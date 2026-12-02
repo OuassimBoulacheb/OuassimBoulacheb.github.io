@@ -27,12 +27,88 @@
     "serveur": {
       "fr": "Serveur / DevOps",
       "en": "Server / DevOps"
+    },
+    "jeu": {
+      "fr": "Jeux vidéo",
+      "en": "Video games"
     }
   },
   "projets": [
     {
-      "id": "sae203-films-super-heros",
+      "id": "fourriere",
       "ordre": 1,
+      "annee": 2026,
+      "categories": [
+        "jeu",
+        "javascript",
+        "php",
+        "base-de-donnees"
+      ],
+      "outils": [
+        "JavaScript",
+        "Three.js",
+        "Web Audio",
+        "PHP",
+        "MySQL (PDO)",
+        "HTML",
+        "CSS"
+      ],
+      "equipe": 1,
+      "liens": {
+        "site": "https://ouassimboulacheb.github.io/fourriere/",
+        "code": "https://github.com/OuassimBoulacheb/ouassimboulacheb.github.io/tree/main/fourriere"
+      },
+      "couverture": "/assets/projets/fourriere/couverture.webp",
+      "images": [
+        "/assets/projets/fourriere/01.webp",
+        "/assets/projets/fourriere/02.webp",
+        "/assets/projets/fourriere/03.webp",
+        "/assets/projets/fourriere/04.webp"
+      ],
+      "fr": {
+        "titre": "Fourrière",
+        "type": "Projet perso · Jeu vidéo 3D dans le navigateur",
+        "cadre": "Projet personnel",
+        "role": "Tout : idée, game design, code 3D, interface, API du classement",
+        "resume": "Un jeu de conduite et de gestion en 3D low poly : tu pilotes une dépanneuse, tu remorques les voitures mal garées et tu fais tourner ta fourrière.",
+        "demande": "Je voulais un vrai jeu pour mon portfolio, dans l'esprit des jeux en ligne type Poki : facile à prendre en main, avec de la progression et une raison de rejouer.",
+        "realisation": "La ville est en 3D avec Three.js, générée à partir d'une grille, avec une circulation qui suit les routes et s'arrête aux obstacles. On conduit la dépanneuse au clavier ou au tactile, on accroche les voitures en infraction, on les dépose à la fourrière, on négocie avec les propriétaires au guichet (calmes, énervés ou fraudeurs) et on écrase les épaves. Il y a 7 quartiers avec objectifs et 3 étoiles, un garage avec des améliorations et des embauches (dont un dépanneur géré par l'ordinateur), des sons générés en Web Audio et une API PHP/MySQL pour le classement.",
+        "resultat": "Le jeu tient dans un seul fichier HTML et marche sur ordinateur comme sur mobile. Le classement en ligne fonctionne avec l'API PHP/MySQL ; sur GitHub Pages, qui ne fait pas tourner de PHP, les scores sont gardés dans le navigateur.",
+        "apprentissage": "J'ai appris à structurer un projet plus gros : une boucle de jeu, des états, de la physique simple, des collisions et des personnages qui suivent un chemin. Et à penser l'équilibrage, pour que chaque niveau soit faisable sans être trop facile.",
+        "alt": {
+          "couverture": "Vue de dessus d'une ville en 3D low poly : la dépanneuse jaune remorque deux voitures sur une route, avec places handicapé bleues et passages piétons",
+          "images": [
+            "La fourrière vue de haut : la dépanneuse sur la zone du guichet et une bulle de dialogue avec un propriétaire énervé",
+            "La dépanneuse dépose une épave sous la presse orange de la fourrière",
+            "Le quartier de nuit : fenêtres allumées et phares de la dépanneuse",
+            "Le garage : améliorations et embauches à acheter avec l'argent gagné"
+          ]
+        }
+      },
+      "en": {
+        "titre": "Fourrière (Tow Yard)",
+        "type": "Personal project · 3D browser game",
+        "cadre": "Personal project",
+        "role": "Everything: concept, game design, 3D code, UI, leaderboard API",
+        "resume": "A low poly 3D driving and management game: you drive a tow truck, haul away badly parked cars and run your own tow yard.",
+        "demande": "I wanted a real game for my portfolio, in the spirit of online games like the ones on Poki: easy to pick up, with progression and a reason to play again.",
+        "realisation": "The city is built in 3D with Three.js from a grid, with traffic that follows the roads and stops for obstacles. You drive the tow truck with the keyboard or touch controls, hook illegally parked cars, drop them at the yard, deal with owners at the counter (calm, angry or sneaky) and crush the wrecks. There are 7 districts with goals and 3 stars each, a garage with upgrades and hires (including a computer-driven tow truck), sounds generated with Web Audio, and a PHP/MySQL API for the leaderboard.",
+        "resultat": "The whole game fits in a single HTML file and runs on desktop and mobile. The online leaderboard works with the PHP/MySQL API; on GitHub Pages, which can't run PHP, scores are kept in the browser.",
+        "apprentissage": "I learned to structure a bigger project: a game loop, states, simple physics, collisions and characters following a path. And to think about balancing, so each level is doable without being too easy.",
+        "alt": {
+          "couverture": "Top-down view of a low poly 3D city: the yellow tow truck hauls two cars along a road, with blue disabled parking spots and crosswalks",
+          "images": [
+            "The tow yard from above: the truck on the counter zone and a speech bubble with an angry owner",
+            "The tow truck drops a wreck under the yard's orange crusher",
+            "The night district: lit windows and the tow truck's headlights",
+            "The garage: upgrades and hires bought with the money you earn"
+          ]
+        }
+      }
+    },
+    {
+      "id": "sae203-films-super-heros",
+      "ordre": 2,
       "annee": 2026,
       "categories": [
         "site",
@@ -96,7 +172,7 @@
     },
     {
       "id": "sae204-dali",
-      "ordre": 2,
+      "ordre": 3,
       "annee": 2026,
       "categories": [
         "site",
@@ -148,7 +224,7 @@
     },
     {
       "id": "forgejo-auto-heberge",
-      "ordre": 3,
+      "ordre": 4,
       "annee": 2026,
       "categories": [
         "serveur"
@@ -199,7 +275,7 @@
     },
     {
       "id": "cartes-json-fetch",
-      "ordre": 4,
+      "ordre": 5,
       "annee": 2026,
       "categories": [
         "exercice",
@@ -259,7 +335,7 @@
     },
     {
       "id": "lumi-strategie-com",
-      "ordre": 5,
+      "ordre": 6,
       "annee": 2025,
       "categories": [
         "communication"
@@ -311,7 +387,7 @@
     },
     {
       "id": "formulaire-newsletter-php",
-      "ordre": 6,
+      "ordre": 7,
       "annee": 2026,
       "categories": [
         "exercice",

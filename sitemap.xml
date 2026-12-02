@@ -61,6 +61,16 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://ouassimboulacheb.github.io/en/legal-notice.html"/>
   </url>
   <url>
+    <loc>https://ouassimboulacheb.github.io/projet.html?id=fourriere</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ouassimboulacheb.github.io/projet.html?id=fourriere"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ouassimboulacheb.github.io/en/project.html?id=fourriere"/>
+  </url>
+  <url>
+    <loc>https://ouassimboulacheb.github.io/en/project.html?id=fourriere</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ouassimboulacheb.github.io/projet.html?id=fourriere"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ouassimboulacheb.github.io/en/project.html?id=fourriere"/>
+  </url>
+  <url>
     <loc>https://ouassimboulacheb.github.io/projet.html?id=sae203-films-super-heros</loc>
     <xhtml:link rel="alternate" hreflang="fr" href="https://ouassimboulacheb.github.io/projet.html?id=sae203-films-super-heros"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://ouassimboulacheb.github.io/en/project.html?id=sae203-films-super-heros"/>
