@@ -120,4 +120,24 @@
     <xhtml:link rel="alternate" hreflang="fr" href="https://ouassimboulacheb.github.io/projet.html?id=formulaire-newsletter-php"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://ouassimboulacheb.github.io/en/project.html?id=formulaire-newsletter-php"/>
   </url>
+  <url>
+    <loc>https://ouassimboulacheb.github.io/projet.html?id=pari</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ouassimboulacheb.github.io/projet.html?id=pari"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ouassimboulacheb.github.io/en/project.html?id=pari"/>
+  </url>
+  <url>
+    <loc>https://ouassimboulacheb.github.io/en/project.html?id=pari</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ouassimboulacheb.github.io/projet.html?id=pari"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ouassimboulacheb.github.io/en/project.html?id=pari"/>
+  </url>
+  <url>
+    <loc>https://ouassimboulacheb.github.io/projet.html?id=canette-samurai</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ouassimboulacheb.github.io/projet.html?id=canette-samurai"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ouassimboulacheb.github.io/en/project.html?id=canette-samurai"/>
+  </url>
+  <url>
+    <loc>https://ouassimboulacheb.github.io/en/project.html?id=canette-samurai</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ouassimboulacheb.github.io/projet.html?id=canette-samurai"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ouassimboulacheb.github.io/en/project.html?id=canette-samurai"/>
+  </url>
 </urlset>

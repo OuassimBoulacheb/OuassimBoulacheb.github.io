@@ -23,7 +23,9 @@ Le site remplace celui qui est sur `ouassimboulacheb.github.io` (ton dépôt `ou
 
 ---
 
-# Ajouter un projet à ton portfolio
+# Ajouter, cacher ou réordonner un projet
+
+Pour changer les couleurs du site, tout est dans `:root`, en haut de `css/style.css`.
 
 Tu n'as aucun HTML à toucher. Un projet, c'est **un dossier d'images** et **un bloc dans `data/projects.json`**.
 L'accueil, la page Projets, les filtres, la page détaillée et la recherche rapide (Ctrl+K) se mettent à jour tout seuls.
@@ -47,12 +49,17 @@ Ouvre `data/projects.json`, copie un bloc existant (de `{` à `}`), colle-le à 
 | --- | --- |
 | `id` | Le nom du dossier d'images. Il sert aussi dans l'adresse : `projet.html?id=mon-projet` |
 | `ordre` | La position du projet (1 = en premier) |
+| `cache` | `true` pour cacher le projet partout sans l'effacer (accueil, page Projets, compétences, recherche). Enlève la ligne pour le remettre |
+| `vedette` | L'accueil montre tous les projets dans la roue 3D, dans l'ordre de `ordre`. `vedette` sert seulement quand la roue ne peut pas s'afficher (navigateur ancien, animations réduites) : `true` pour un grand panneau, `false` pour la liste |
+| `teinte` | La couleur du projet, en hexadécimal (`#1f3d2a`). Choisis-la foncée : le texte blanc est posé dessus |
 | `annee` | L'année |
-| `categories` | Les filtres où il apparaît : `site`, `exercice`, `php`, `javascript`, `base-de-donnees` |
+| `categories` | Les filtres où il apparaît : `site`, `exercice`, `php`, `javascript`, `base-de-donnees`, `communication`, `serveur`, `jeu`, `graphisme` |
 | `outils` | La liste affichée sur la page du projet |
-| `equipe` | `1` si tu étais seul, sinon le nombre de personnes |
-| `liens` | `site` et/ou `code` (adresses complètes en `https://`), et/ou `pdf` (un PDF déposé dans `fichier/`, par exemple `/fichier/mon-dossier.pdf`). Enlève la ligne si tu n'en as pas |
+| `equipe` | `1` si tu étais seul, sinon le nombre de personnes (`null` affiche « En groupe ») |
+| `liens` | `jeu` (bouton « Jouer au jeu »), `site` et/ou `code` (adresses complètes en `https://`), et/ou `pdf` (un PDF déposé dans `fichier/`, par exemple `/fichier/mon-dossier.pdf`). Enlève la ligne si tu n'en as pas |
 | `couverture`, `images` | Les chemins vers tes images, qui commencent par `/assets/projets/...` |
+| `video` | Une vidéo `.mp4` du dossier du projet (facultatif), avec une image du même nom en `.webp` pour l'aperçu, et son texte dans `alt.video` |
+| `mur` | D'autres captures du projet à montrer dans le mur de l'accueil, en plus de la couverture (facultatif) |
 | `fr` et `en` | Les textes dans chaque langue : titre, type, cadre, rôle, résumé, demande, réalisation, résultat, ce que tu en retiens, une note éventuelle, et les textes alternatifs des images (`alt`) |
 
 Une nouvelle catégorie ? Ajoute-la en haut du fichier dans `"categories"`, avec son nom en français et en anglais.
@@ -86,3 +93,10 @@ Pour recevoir les messages directement : crée une clé gratuite sur [web3forms.
 e-mail, puis colle-la dans `data/site.json` à la place de `"web3formsKey": null` (entre guillemets).
 Cette clé peut être publique, c'est prévu comme ça par Web3Forms.
 **Dans ce cas, préviens Jibril** : les messages passeront par Web3Forms, et il faudra le dire dans les mentions légales.
+
+## Les démos à essayer
+
+Trois projets ont une démo dans leur page, grâce au champ `"demo"` : `"newsletter"`, `"toystory"` ou `"forgejo"`.
+Le code de ces démos est dans `js/demos.js`. Pour enlever une démo, supprimez la ligne `"demo"` du projet.
+
+Le réseau de la page Compétences se construit tout seul à partir de la liste de cette page.

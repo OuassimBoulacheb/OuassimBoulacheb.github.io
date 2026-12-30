@@ -2,12 +2,11 @@
    Effets et options du site
    1. Notifications (toast) et copie de l'e-mail
    2. Heure de Troyes en direct
-   3. Préchargement (première visite)
-   4. Transitions entre les pages (rideau)
-   5. Palette de commandes (Ctrl+K ou /)
-   6. Résumé express pour les recruteurs
-   7. Effets à la souris : curseur, cartes 3D, liens brouillés
-   8. Titres révélés, barre de progression, nom géant
+   3. Changement de page : la capture du projet grandit, ou la page s'ouvre depuis le clic
+   4. Recherche rapide (Ctrl+K ou /)
+   5. Résumé express pour les recruteurs
+   6. Bouton « sous le capot » (le reste est dans capot.js)
+   7. Titres lettre par lettre, qui réagissent à la souris
    Tout est coupé si l'utilisateur préfère moins d'animations.
    ========================================================= */
 
@@ -15,7 +14,6 @@
   const root = document.documentElement;
   const lang = root.lang.startsWith('en') ? 'en' : 'fr';
   const bouge = !matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const souris = matchMedia('(pointer: fine)').matches;
   const EMAIL = 'boulachebouassim@gmail.com';
 
   const T = {
@@ -23,8 +21,6 @@
       copied: 'Adresse e-mail copiée',
       copyFail: 'Copie impossible : ' + EMAIL,
       local: 'heure locale',
-      view: 'Voir',
-      search: 'Où voulez-vous aller ?',
       none: 'Aucun résultat',
       groups: { pages: 'Pages', projets: 'Projets', actions: 'Actions' },
       pages: [
@@ -35,21 +31,18 @@
         ['Contact', '/contact.html'],
         ['Mentions légales', '/mentions-legales.html'],
       ],
-      theme: 'Basculer mode clair / sombre',
       otherLang: 'Switch to English',
       copy: 'Copier mon adresse e-mail',
       resume: 'Résumé express en 30 secondes',
       cv: 'Télécharger mon CV',
       egg: 'Un petit secret… ⚽',
-      fond: 'Mettre en pause / relancer le fond animé',
+      capot: 'Voir cette page sous le capot',
       projectUrl: '/projet.html?id=',
     },
     en: {
       copied: 'Email address copied',
       copyFail: 'Could not copy: ' + EMAIL,
       local: 'local time',
-      view: 'View',
-      search: 'Where do you want to go?',
       none: 'No results',
       groups: { pages: 'Pages', projets: 'Projects', actions: 'Actions' },
       pages: [
@@ -60,13 +53,12 @@
         ['Contact', '/en/contact.html'],
         ['Legal notice', '/en/legal-notice.html'],
       ],
-      theme: 'Toggle light / dark mode',
       otherLang: 'Passer en français',
       copy: 'Copy my email address',
       resume: '30-second summary',
       cv: 'Download my CV',
       egg: 'A little secret… ⚽',
-      fond: 'Pause / resume the animated background',
+      capot: 'Look under the hood of this page',
       projectUrl: '/en/project.html?id=',
     },
   }[lang];
@@ -78,6 +70,9 @@
   document.body.appendChild(toast);
   let toastMinuteur;
   function notifier(texte) {
+    // Une fenêtre ouverte passe devant toute la page : le message s'affiche dedans
+    (document.querySelector('dialog[open]') || document.body).append(toast);
+    toast.getBoundingClientRect(); // force un premier rendu, sinon il apparaît d'un coup
     toast.textContent = texte;
     toast.classList.add('is-visible');
     clearTimeout(toastMinuteur);
@@ -104,86 +99,74 @@
     setInterval(maj, 20000);
   }
 
-  /* ---------- 3. Préchargement ----------
-     Le <head> pose la classe "pl" lors de la première visite de la session :
-     un fond couvre la page dès le premier affichage, puis on joue le compteur. */
-  window.preloaderFini = new Promise((fini) => {
-    if (!root.classList.contains('pl') || !window.gsap) {
-      root.classList.remove('pl');
-      return fini();
+  /* ---------- 3. Changement de page ----------
+     Navigateur récent : on note l'endroit du clic et la capture à agrandir, passage.js fait la suite.
+     Sinon : un disque de couleur s'agrandit depuis le clic, puis on change de page. */
+  const versProjet = (url) => /\/proje(t|ct)\.html$/.test(new URL(url, location.href).pathname);
+  const versListe = (url) => /\/proje(ts|cts)\.html$/.test(new URL(url, location.href).pathname);
+  function aller(url, couleur, x = innerWidth / 2, y = innerHeight / 2, capture = null) {
+    if (!bouge) return (location.href = url);
+    if (window.pagesFluides) {
+      const grande = document.querySelector('.grande img');
+      // Une seule image à la fois peut porter le nom « capture »
+      if (grande && !versListe(url)) grande.style.viewTransitionName = 'none';
+      if (capture) capture.style.viewTransitionName = 'capture';
+      try {
+        sessionStorage.setItem('passage', JSON.stringify({ x, y, capture: !!capture }));
+      } catch (e) {} // stockage bloqué : simple fondu
+      return (location.href = url);
     }
-    const pre = document.createElement('div');
-    pre.className = 'preloader';
-    pre.setAttribute('aria-hidden', 'true');
-    pre.innerHTML = '<span class="preloader-mark">OB</span><span class="preloader-count">0</span><span class="preloader-bar"></span>';
-    document.body.appendChild(pre);
-    root.classList.remove('pl');
-    const compteur = { v: 0 };
-    gsap
-      .timeline({ onComplete: () => pre.remove() })
-      .to(compteur, {
-        v: 100,
-        duration: 1.1,
-        ease: 'power2.inOut',
-        onUpdate: () => (pre.querySelector('.preloader-count').textContent = Math.round(compteur.v)),
-      })
-      .to('.preloader-bar', { scaleX: 1, duration: 1.1, ease: 'power2.inOut' }, 0)
-      .to('.preloader-mark, .preloader-count', { yPercent: -40, opacity: 0, duration: 0.4, ease: 'power2.in' })
-      .to(pre, { yPercent: -100, duration: 0.8, ease: 'expo.inOut', onStart: fini }, '-=0.1');
+    const voile = document.createElement('div');
+    voile.className = 'voile';
+    voile.style.setProperty('--t', couleur || 'var(--nuit)');
+    voile.style.setProperty('--x', x + 'px');
+    voile.style.setProperty('--y', y + 'px');
+    document.body.appendChild(voile);
+    voile.getBoundingClientRect(); // force un premier rendu, sinon la transition ne part pas
+    voile.classList.add('on');
+    setTimeout(() => (location.href = url), 430);
+  }
+
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest('a[href]');
+    if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    if (a.target === '_blank' || a.hasAttribute('download') || a.hasAttribute('data-cv')) return;
+    const url = new URL(a.href, location.href);
+    if (url.origin !== location.origin) return;
+    if (url.pathname === location.pathname && url.search === location.search) return; // ancre sur la même page
+    e.preventDefault();
+    const r = a.getBoundingClientRect();
+    // Au clavier, clientX vaut 0 : on part du lien
+    const images = [document.querySelector('.capture'), a.closest('.vedette, .ligne')?.querySelector('img'), a.querySelector('img')];
+    const capture = versProjet(url.href) ? images.find((i) => i && i.getClientRects().length) : null;
+    aller(url.href, a.dataset.teinte, e.clientX || r.left + r.width / 2, e.clientY || r.top + r.height / 2, capture);
+  });
+  // Retour arrière : la page peut revenir du cache avec son voile
+  // ou une fenêtre restée ouverte
+  addEventListener('pageshow', (e) => {
+    document.querySelectorAll('.voile').forEach((v) => v.remove());
+    if (e.persisted) document.querySelectorAll('dialog[open]').forEach((d) => d.close());
   });
 
-  /* ---------- 4. Transitions entre les pages ----------
-     Au clic sur un lien interne : le rideau monte, puis on change de page.
-     La page suivante démarre couverte (classe "pt-in" posée dans le <head>) et le rideau s'en va. */
-  function aller(url) {
-    if (!bouge) return (location.href = url);
-    try {
-      sessionStorage.setItem('pt', '1');
-    } catch (err) {}
-    root.classList.add('pt-out');
-    setTimeout(() => (location.href = url), 520);
-  }
-
-  if (bouge) {
-    document.addEventListener('click', (e) => {
-      const a = e.target.closest('a[href]');
-      if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-      if (a.target === '_blank' || a.hasAttribute('download') || a.hasAttribute('data-cv')) return;
-      const url = new URL(a.href, location.href);
-      if (url.origin !== location.origin || url.protocol.indexOf('http') !== 0) return;
-      if (url.pathname === location.pathname && url.search === location.search) return; // ancre sur la même page
-      e.preventDefault();
-      aller(url.href);
-    });
-    // Retour arrière : la page revient du cache, on enlève le rideau
-    window.addEventListener('pageshow', (e) => {
-      if (e.persisted) root.classList.remove('pt-out', 'pt-in');
-    });
-  }
-
-  /* ---------- 5. Palette de commandes ---------- */
+  /* ---------- 4. Recherche rapide ---------- */
   const palette = document.getElementById('palette');
   const resume = document.getElementById('resume');
   let projets = [];
-  fetch('/data/projects.json')
-    .then((r) => r.json())
-    .then((d) => (projets = d.projets.slice().sort((a, b) => a.ordre - b.ordre)))
-    .catch(() => {});
+  window.projetsPrets?.then((liste) => (projets = liste)); // chargés par projets.js
 
   function actions() {
     const liste = T.pages.map(([nom, url]) => ({ groupe: T.groups.pages, nom, faire: () => aller(url) }));
-    projets.forEach((p) => liste.push({ groupe: T.groups.projets, nom: p[lang].titre, info: p[lang].type, faire: () => aller(T.projectUrl + p.id) }));
+    projets.forEach((p) => liste.push({ groupe: T.groups.projets, nom: p[lang].titre, info: p[lang].type, faire: () => aller(T.projectUrl + p.id, p.teinte) }));
     const switchLang = document.querySelector('.lang-switch');
     liste.push(
       { groupe: T.groups.actions, nom: T.resume, faire: () => ouvrirResume() },
-      { groupe: T.groups.actions, nom: T.theme, faire: () => document.querySelector('.theme-toggle')?.click() },
+      { groupe: T.groups.actions, nom: T.capot, faire: capot },
       { groupe: T.groups.actions, nom: T.otherLang, faire: () => switchLang && aller(switchLang.href) },
       { groupe: T.groups.actions, nom: T.copy, faire: copierEmail },
       { groupe: T.groups.actions, nom: 'LinkedIn', faire: () => window.open('https://www.linkedin.com/in/ouassim-b-bba0633ab/', '_blank', 'noopener') },
       { groupe: T.groups.actions, nom: 'GitHub', faire: () => window.open('https://github.com/OuassimBoulacheb', '_blank', 'noopener') }
     );
     if (window.reglagesSite && window.reglagesSite.cv) liste.push({ groupe: T.groups.actions, nom: T.cv, faire: () => (location.href = window.reglagesSite.cv) });
-    if (window.basculerFond) liste.push({ groupe: T.groups.actions, nom: T.fond, faire: window.basculerFond });
     if (window.lancerEasterEgg) liste.push({ groupe: T.groups.actions, nom: T.egg, faire: window.lancerEasterEgg });
     return liste;
   }
@@ -233,9 +216,7 @@
       actif = 0;
       afficher();
       palette.showModal();
-      window.lenis?.stop();
     };
-    palette.addEventListener('close', () => window.lenis?.start());
     champ.addEventListener('input', () => {
       actif = 0;
       afficher();
@@ -269,167 +250,145 @@
     document.querySelectorAll('[data-palette]').forEach((b) => b.addEventListener('click', window.ouvrirPalette));
   }
 
-  /* ---------- 6. Résumé express ---------- */
+  /* ---------- 5. Résumé express ---------- */
   function ouvrirResume() {
     if (!resume || resume.open) return;
     resume.showModal();
-    window.lenis?.stop();
-    if (bouge && window.gsap) {
-      gsap.from(resume.querySelectorAll('.resume-row'), { opacity: 0, x: -16, duration: 0.45, stagger: 0.06, ease: 'power3.out' });
-    }
   }
   if (resume) {
-    resume.addEventListener('close', () => window.lenis?.start());
     resume.addEventListener('click', (e) => {
       if (e.target === resume || e.target.closest('[data-close]')) resume.close();
     });
-    document.querySelectorAll('[data-resume]').forEach((b) => b.addEventListener('click', ouvrirResume));
+    document.querySelectorAll('button[data-resume]').forEach((b) => b.addEventListener('click', ouvrirResume));
   }
 
-  if (!bouge) return; // la suite n'est que du mouvement
+  /* ---------- 6. Sous le capot ----------
+     Le fichier n'est chargé qu'au premier clic */
+  function capot() {
+    if (window.basculerCapot) return window.basculerCapot();
+    const script = document.createElement('script');
+    script.src = '/js/capot.js';
+    script.onload = () => window.basculerCapot();
+    document.head.appendChild(script);
+  }
+  document.querySelectorAll('[data-capot]').forEach((b) => b.addEventListener('click', capot));
 
-  /* ---------- 7. Effets à la souris ---------- */
-  if (souris && window.gsap) {
-    // Curseur : un anneau qui suit avec un léger retard (le curseur normal reste visible)
-    const anneau = document.createElement('div');
-    anneau.className = 'cursor';
-    anneau.setAttribute('aria-hidden', 'true');
-    anneau.innerHTML = '<span>' + T.view + '</span>';
-    document.body.appendChild(anneau);
-    const ax = gsap.quickTo(anneau, 'x', { duration: 0.35, ease: 'power3.out' });
-    const ay = gsap.quickTo(anneau, 'y', { duration: 0.35, ease: 'power3.out' });
-    window.addEventListener('pointermove', (e) => {
-      ax(e.clientX);
-      ay(e.clientY);
-      anneau.classList.add('is-on');
+  /* ---------- 7. Titres lettre par lettre ----------
+     Chaque lettre a sa boîte, à sa largeur finale : la police variable peut
+     s'affiner ou grossir dedans sans faire bouger les mots. */
+  const titres = [];
+  function lettrer(titre) {
+    if (!titre || titre.classList.contains('lettres')) return;
+    const taille = parseFloat(getComputedStyle(titre).fontSize);
+    const zone = document.createRange();
+    const textes = [];
+    const parcours = document.createTreeWalker(titre, NodeFilter.SHOW_TEXT);
+    while (parcours.nextNode()) textes.push(parcours.currentNode);
+    // On mesure tout avant de toucher au titre
+    const largeurs = textes.map((n) =>
+      [...n.data].map((_, i) => {
+        zone.setStart(n, i);
+        zone.setEnd(n, i + 1);
+        return zone.getBoundingClientRect().width / taille;
+      })
+    );
+    titre.setAttribute('aria-label', titre.innerText.replace(/\s+/g, ' ').trim());
+    const lettres = [];
+    textes.forEach((n, t) => {
+      const morceaux = document.createDocumentFragment();
+      let i = 0;
+      // Un mot ne se coupe pas, sauf après un trait d'union sur un très petit écran
+      n.data.split(innerWidth < 380 ? /( +|(?<=-))/ : /( +)/).filter(Boolean).forEach((mot) => {
+        if (/^ +$/.test(mot)) {
+          morceaux.append(' ');
+          i += mot.length;
+          return;
+        }
+        const m = document.createElement('span');
+        m.className = 'm';
+        m.setAttribute('aria-hidden', 'true');
+        [...mot].forEach((c) => {
+          const l = document.createElement('span');
+          l.className = 'l';
+          l.textContent = c;
+          l.style.width = largeurs[t][i++].toFixed(4) + 'em';
+          l.style.setProperty('--i', lettres.length);
+          m.append(l);
+          lettres.push(l);
+        });
+        morceaux.append(m);
+      });
+      n.replaceWith(morceaux);
     });
-    document.addEventListener('pointerleave', () => anneau.classList.remove('is-on'));
-    document.addEventListener('pointerover', (e) => {
-      const carte = e.target.closest('.project-card');
-      const lien = e.target.closest('a, button, [role="option"], label');
-      const texte = e.target.closest('input, textarea');
-      anneau.classList.toggle('is-view', !!carte);
-      anneau.classList.toggle('is-link', !carte && !!lien);
-      anneau.classList.toggle('is-hidden', !!texte);
-    });
+    titre.classList.add('lettres');
+    titres.push({ titre, lettres, proche: false });
+  }
 
-    // Cartes projets : inclinaison 3D + reflet qui suit la souris
-    document.addEventListener('pointermove', (e) => {
-      const carte = e.target.closest('.project-card');
+  // Les cartes de la page Projets s'inclinent vers la souris, avec un reflet
+  const grille = document.getElementById('projects-grid');
+  if (grille && bouge && matchMedia('(pointer: fine)').matches) {
+    grille.addEventListener('pointermove', (e) => {
+      const carte = e.target.closest('.vedette');
       if (!carte) return;
       const r = carte.getBoundingClientRect();
-      const px = (e.clientX - r.left) / r.width;
-      const py = (e.clientY - r.top) / r.height;
-      carte.style.setProperty('--mx', px * 100 + '%');
-      carte.style.setProperty('--my', py * 100 + '%');
-      gsap.to(carte, { rotateY: (px - 0.5) * 8, rotateX: (0.5 - py) * 8, duration: 0.5, ease: 'power3.out', transformPerspective: 900 });
-    });
-    document.addEventListener(
-      'pointerout',
-      (e) => {
-        const carte = e.target.closest('.project-card');
-        if (carte && !carte.contains(e.relatedTarget)) gsap.to(carte, { rotateY: 0, rotateX: 0, duration: 0.7, ease: 'power3.out' });
-      },
-      true
-    );
-  }
-
-  /* ---------- 8. Animations au scroll ---------- */
-  if (!window.gsap || !window.ScrollTrigger) return;
-
-  // Titres : chaque mot sort d'un masque
-  function decouperTitre(h) {
-    if (h.dataset.split) return;
-    h.dataset.split = '1';
-    h.setAttribute('aria-label', h.textContent.replace(/\s+/g, ' ').trim());
-    h.innerHTML = h.innerHTML
-      .split(/<br\s*\/?>/i)
-      .map((ligne) =>
-        ligne
-          .replace(/<[^>]+>/g, '')
-          .trim()
-          .split(/\s+/)
-          .map((m) => '<span class="mask" aria-hidden="true"><span class="mask-in">' + m + '</span></span>')
-          .join(' ')
-      )
-      .join('<br>');
-    gsap.from(h.querySelectorAll('.mask-in'), {
-      yPercent: 110,
-      duration: 0.9,
-      stagger: 0.06,
-      ease: 'expo.out',
-      scrollTrigger: { trigger: h, start: 'top 88%', once: true },
+      const [x, y] = [(e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height];
+      carte.style.setProperty('--rx', ((0.5 - y) * 7).toFixed(2) + 'deg');
+      carte.style.setProperty('--ry', ((x - 0.5) * 9).toFixed(2) + 'deg');
+      carte.style.setProperty('--lx', (x * 100).toFixed(1) + '%');
+      carte.style.setProperty('--ly', (y * 100).toFixed(1) + '%');
     });
   }
 
-  Promise.all([window.preloaderFini, window.projetsPrets || Promise.resolve()]).then(() => {
-    requestAnimationFrame(() => {
-      document.querySelectorAll('.h2, .page-hero h1, .project-header h1, .cta h2').forEach(decouperTitre);
-
-      // Barre de progression de lecture
-      const barre = document.createElement('div');
-      barre.className = 'progress';
-      barre.setAttribute('aria-hidden', 'true');
-      document.body.appendChild(barre);
-      gsap.to(barre, { scaleX: 1, ease: 'none', scrollTrigger: { start: 0, end: 'max', scrub: 0.3 } });
-
-      // Images des projets : un volet se lève et l'image se pose (zoom arrière)
-      document.querySelectorAll('.project-media, .project-cover, .gallery figure').forEach((bloc) => {
-        const dansRangee = bloc.closest('.showcase');
-        gsap.fromTo(
-          bloc,
-          { clipPath: 'inset(100% 0% 0% 0%)' },
-          { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.2, ease: 'expo.out', scrollTrigger: { trigger: dansRangee || bloc, start: 'top 80%', once: true } }
-        );
-        const img = bloc.querySelector('img');
-        if (img && !dansRangee) gsap.from(img, { scale: 1.25, duration: 1.6, ease: 'expo.out', scrollTrigger: { trigger: bloc, start: 'top 80%', once: true } });
-      });
-
-      // Filet de sécurité : si on a défilé trop vite (avant la fin du chargement),
-      // une image déjà passée pouvait rester cachée derrière son volet. On la montre.
-      const montrerImagesRatees = () => {
-        document.querySelectorAll('.project-media, .project-cover, .gallery figure').forEach((bloc) => {
-          if (bloc.getBoundingClientRect().top < innerHeight * 0.9 && getComputedStyle(bloc).clipPath !== 'none' && !gsap.isTweening(bloc)) {
-            gsap.to(bloc, { clipPath: 'inset(0% 0% 0% 0%)', duration: 0.8, ease: 'expo.out', overwrite: true });
-          }
-        });
-      };
-      ScrollTrigger.addEventListener('scrollEnd', montrerImagesRatees);
-      // Sans dépendre de GSAP : une image visible depuis plus d'une seconde
-      // et encore cachée est affichée directement (onglet en arrière-plan, scroll par script...)
-      if ('IntersectionObserver' in window) {
-        const io = new IntersectionObserver((entrees) => {
-          entrees.forEach((e) => {
-            if (!e.isIntersecting) return;
-            setTimeout(() => {
-              const bloc = e.target;
-              if (getComputedStyle(bloc).clipPath !== 'none' && !gsap.isTweening(bloc)) {
-                gsap.killTweensOf(bloc);
-                bloc.style.clipPath = 'none';
-              }
-            }, 1200);
-          });
-        }, { threshold: 0.15 });
-        document.querySelectorAll('.project-media, .project-cover, .gallery figure').forEach((bloc) => io.observe(bloc));
+  if (bouge) {
+    // Il faut la vraie police pour mesurer ; au pire, on n'attend pas plus d'une seconde
+    const police = Promise.race([document.fonts.load('800 20px "Mona Sans"'), new Promise((ok) => setTimeout(ok, 1000))]).catch(() => {});
+    window.titresPrets = Promise.all([police, window.projetsPrets]).then(() => {
+      document.querySelectorAll('h1, .stage h2').forEach(lettrer);
+      // À propos : les mots du premier paragraphe s'allument en descendant (style.css)
+      const intro = document.querySelector('.presentation .prose p');
+      if (intro && CSS.supports('animation-timeline: view()')) {
+        const mots = intro.textContent.trim().split(/\s+/);
+        intro.replaceChildren(...mots.flatMap((mot, k) => {
+          const m = document.createElement('span');
+          m.className = 'allume';
+          m.style.setProperty('--k', (k / mots.length).toFixed(3));
+          m.textContent = mot;
+          return [m, ' '];
+        }));
       }
-      // Dernier filet, sans animation : après chaque défilement, on affiche d'un coup
-      // les images visibles encore cachées (utile quand l'onglet tourne au ralenti)
-      let attente;
-      addEventListener('scroll', () => {
-        clearTimeout(attente);
-        attente = setTimeout(() => {
-          document.querySelectorAll('.project-media, .project-cover, .gallery figure').forEach((bloc) => {
-            const r = bloc.getBoundingClientRect();
-            if (r.top < innerHeight * 0.85 && r.bottom > 0 && getComputedStyle(bloc).clipPath !== 'none' && !gsap.isTweening(bloc)) {
-              gsap.set(bloc, { clipPath: 'none' });
-            }
-          });
-        }, 900);
-      }, { passive: true });
-      addEventListener('load', () => { ScrollTrigger.refresh(); setTimeout(montrerImagesRatees, 300); });
-      setTimeout(montrerImagesRatees, 2500);
-
-      ScrollTrigger.refresh();
+      // La vague du bloc « stage » part quand on arrive dessus
+      const vigie = new IntersectionObserver((entrees) => entrees.forEach((e) => e.target.classList.toggle('vue', e.isIntersecting)), { threshold: 0.6 });
+      document.querySelectorAll('.stage h2').forEach((h) => vigie.observe(h));
     });
-  });
+
+    // Les lettres s'affinent autour de la souris
+    let souris = null;
+    const affiner = () => {
+      titres.forEach((t) => {
+        const r = t.titre.getBoundingClientRect();
+        const portee = r.height ? Math.max(90, parseFloat(getComputedStyle(t.titre).fontSize) * 1.5) : 0;
+        const proche = !!souris && souris.y > r.top - portee && souris.y < r.bottom + portee && souris.x < r.right + portee;
+        if (!proche && !t.proche) return;
+        t.proche = proche;
+        t.lettres
+          .map((l) => l.getBoundingClientRect()) // toutes les mesures d'abord, les changements ensuite
+          .forEach((b, i) => {
+            const d = proche ? Math.hypot(b.left + b.width / 2 - souris.x, b.top + b.height / 2 - souris.y) : portee;
+            t.lettres[i].style.setProperty('--p', Math.max(0, 1 - d / portee).toFixed(2));
+          });
+      });
+      attente = false;
+    };
+    let attente = false;
+    addEventListener('pointermove', (e) => {
+      if (e.pointerType !== 'mouse') return;
+      souris = { x: e.clientX, y: e.clientY };
+      if (!attente) requestAnimationFrame(affiner);
+      attente = true;
+    });
+    root.addEventListener('pointerleave', () => {
+      souris = null;
+      requestAnimationFrame(affiner);
+    });
+  }
 })();

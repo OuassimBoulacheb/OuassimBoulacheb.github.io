@@ -14,14 +14,14 @@
 
   console.log(
     lang === 'en' ? '%cPsst… curious recruiter? Type « siuu » on the page ⚽' : '%cPsst… recruteur curieux ? Tapez « siuu » sur la page ⚽',
-    'color:#e0564b;font:600 14px system-ui'
+    'color:#1b2fc4;font:600 14px system-ui'
   );
 
   const BALLON =
     '<svg class="egg-ball" viewBox="0 0 100 100" aria-hidden="true">' +
-    '<circle cx="50" cy="50" r="46" fill="#f4f4f8" stroke="#0a0a0b" stroke-width="3"/>' +
-    '<polygon points="50,30 66,42 60,61 40,61 34,42" fill="#0a0a0b"/>' +
-    '<path d="M50 30V8M66 42l20-8M60 61l13 18M40 61L27 79M34 42l-20-8" stroke="#0a0a0b" stroke-width="3" fill="none"/>' +
+    '<circle cx="50" cy="50" r="46" fill="#f4f4f8" stroke="#10163f" stroke-width="3"/>' +
+    '<polygon points="50,30 66,42 60,61 40,61 34,42" fill="#10163f"/>' +
+    '<path d="M50 30V8M66 42l20-8M60 61l13 18M40 61L27 79M34 42l-20-8" stroke="#10163f" stroke-width="3" fill="none"/>' +
     '</svg>';
 
   let enCours = false;
@@ -33,9 +33,21 @@
   annonce.setAttribute('aria-live', 'polite');
   document.body.appendChild(annonce);
 
-  function lancer() {
+  // GSAP ne sert qu'ici : on le charge seulement quand quelqu'un trouve le secret
+  const chargerGsap = () =>
+    window.gsap || reduit()
+      ? Promise.resolve()
+      : new Promise((fini) => {
+          const s = document.createElement('script');
+          s.src = '/js/vendor/gsap.min.js';
+          s.onload = s.onerror = fini;
+          document.head.appendChild(s);
+        });
+
+  async function lancer() {
     if (enCours) return;
     enCours = true;
+    await chargerGsap();
     annonce.textContent = TXT.found;
 
     const egg = document.createElement('div');
@@ -45,7 +57,6 @@
       '<div class="egg-word" aria-hidden="true">' + [...'SIUUU'].map((l) => '<span>' + l + '</span>').join('') + '</div>' +
       '<p class="egg-sub">' + TXT.sub + '</p>';
     document.body.appendChild(egg);
-    window.lenis?.stop();
 
     let fini = false;
     function fermer() {
@@ -54,7 +65,6 @@
       document.removeEventListener('keydown', echap);
       const retirer = () => {
         egg.remove();
-        window.lenis?.start();
         enCours = false;
       };
       if (window.gsap && !reduit()) gsap.to(egg, { opacity: 0, duration: 0.4, onComplete: retirer });
